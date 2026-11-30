@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نبض — تحليل السوشيال ورادار الترند</title>
+<meta name="description" content="منصة عربية مجانية لتحليل حساباتك على كل المنصات، ورصد الترند والفيرال، وإدارة حملاتك الإعلانية.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%234F46E5'/%3E%3Cpath d='M3 12h4l2-6 4 12 2-6h6' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+<!-- ARCH-MAP: UI-LOGIN #login | التطبيق #app (الشريط الجانبي + #view) | المنطق في assets/app.js | البيانات assets/data.js | الخريطة architecture/ -->
+
+<!-- [UI-LOGIN] -->
+<section id="login" class="login" hidden>
+  <div class="login-card">
+    <div class="brand brand-lg">
+      <span class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span>
+      <div><div class="brand-name">نَبْض</div><div class="brand-sub">مجاني · لكل المنصات</div></div>
+    </div>
+    <h1>حلّل حساباتك، والتقط الترند قبل ذروته</h1>
+    <ul class="login-points">
+      <li>تحليل يوتيوب وتيك توك وفيسبوك ولينكدإن في لوحة واحدة</li>
+      <li>كاشف يصنّف منشوراتك: ترند، سوبر ترند، فيرال</li>
+      <li>الأكثر رواجًا في السعودية، ومقارنة المنافسين، وحساب نتائج الحملات</li>
+    </ul>
+    <div id="gbtn" class="gbtn"></div>
+    <p id="login-note" class="muted small" hidden></p>
+    <button class="btn btn-ghost" data-action="demo" type="button">تجربة بدون تسجيل</button>
+    <p class="muted small">بتسجيل الدخول توافق على حفظ بياناتك في متصفحك فقط. لا نرسلها لأي خادم.</p>
+  </div>
+</section>
+
+<div id="app" class="app" hidden>
+  <aside class="nav">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span>
+      <div><div class="brand-name">نَبْض</div><div class="brand-sub">مجاني · لكل المنصات</div></div>
+    </div>
+    <nav aria-label="القائمة الرئيسية" id="menu">
+      <a href="#/summary" data-r="summary">ملخص العلامة</a>
+      <a href="#/accounts" data-r="accounts">حساباتي</a>
+      <a href="#/trends" data-r="trends">رادار الترند والفيرال</a>
+      <a href="#/campaigns" data-r="campaigns">الحملات الإعلانية</a>
+      <a href="#/competitors" data-r="competitors">المنافسون</a>
+      <a href="#/reports" data-r="reports">التقارير والمشاركة</a>
+    </nav>
+    <div class="me" id="me"></div>
+  </aside>
+  <main id="view" class="view" tabindex="-1"></main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="assets/config.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

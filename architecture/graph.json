@@ -1,0 +1,49 @@
+{
+  "project": "نبض — منصة تحليل السوشيال والترند",
+  "version": 1,
+  "nodes": [
+    {"id": "UI-LOGIN", "type": "screen", "name": "تسجيل الدخول", "summary": "زر الدخول بجوجل ووضع التجربة", "location": "index.html#login", "labels": ["auth"]},
+    {"id": "UI-SUMMARY", "type": "screen", "name": "ملخص العلامة", "summary": "مؤشرات كل المنصات وأفضل المنشورات", "location": "assets/app.js#renderSummary", "labels": ["dashboard"]},
+    {"id": "UI-ACCOUNTS", "type": "screen", "name": "حساباتي", "summary": "الحسابات المربوطة، ربط يوتيوب، إضافة منشورات يدويًا", "location": "assets/app.js#renderAccounts", "labels": ["accounts"]},
+    {"id": "UI-TRENDS", "type": "screen", "name": "رادار الترند", "summary": "تصنيف المنشورات، المواضيع الرابحة، رائج يوتيوب السعودية", "location": "assets/app.js#renderTrends", "labels": ["trends"]},
+    {"id": "UI-CAMPAIGNS", "type": "screen", "name": "الحملات", "summary": "إدخال الحملات وحساب CTR وتكلفة النتيجة وROAS", "location": "assets/app.js#renderCampaigns", "labels": ["ads"]},
+    {"id": "UI-COMPETITORS", "type": "screen", "name": "المنافسون", "summary": "متابعة قنوات يوتيوب منافسة", "location": "assets/app.js#renderCompetitors", "labels": ["competitors"]},
+    {"id": "UI-REPORTS", "type": "screen", "name": "التقارير", "summary": "تقرير قابل للطباعة PDF ونص للمشاركة", "location": "assets/app.js#renderReports", "labels": ["reports"]},
+    {"id": "MOD-AUTH", "type": "module", "name": "المصادقة", "summary": "GIS id_token وtoken client", "location": "assets/app.js#Auth", "labels": ["auth"]},
+    {"id": "MOD-ROUTER", "type": "module", "name": "الموجّه", "summary": "تنقل بالـ hash", "location": "assets/app.js#route", "labels": []},
+    {"id": "MOD-VIRAL", "type": "module", "name": "كاشف الفيرال", "summary": "نسبة المشاهدات إلى الوسيط", "location": "assets/app.js#Viral", "labels": ["trends"]},
+    {"id": "MOD-STORE", "type": "module", "name": "التخزين المحلي", "summary": "localStorage لكل مستخدم", "location": "assets/app.js#Store", "labels": []},
+    {"id": "MOD-YT", "type": "module", "name": "مزامنة يوتيوب", "summary": "نداءات YouTube Data API", "location": "assets/app.js#YT", "labels": ["youtube"]},
+    {"id": "DATA-ACCOUNT", "type": "data", "name": "الحساب", "summary": "منصة، اسم، معرّف، متابعون", "location": "assets/data.js#SEED.accounts", "labels": []},
+    {"id": "DATA-POST", "type": "data", "name": "المنشور", "summary": "عنوان، تاريخ، مشاهدات، إعجابات، تعليقات", "location": "assets/data.js#SEED.posts", "labels": []},
+    {"id": "DATA-CAMPAIGN", "type": "data", "name": "الحملة", "summary": "منصة، ميزانية، إنفاق، ظهور، نقرات، نتائج، إيراد", "location": "assets/app.js#Store", "labels": ["ads"]},
+    {"id": "DATA-COMPETITOR", "type": "data", "name": "المنافس", "summary": "قناة يوتيوب ومؤشراتها", "location": "assets/app.js#Store", "labels": []},
+    {"id": "EXT-GIS", "type": "external", "name": "Google Identity Services", "summary": "accounts.google.com/gsi/client", "location": "index.html", "labels": ["auth"]},
+    {"id": "EXT-YTAPI", "type": "external", "name": "YouTube Data API v3", "summary": "googleapis.com/youtube/v3", "location": "assets/app.js#YT", "labels": ["youtube"]},
+    {"id": "RULE-VIRAL-THRESHOLDS", "type": "rule", "name": "عتبات الانتشار", "summary": "2× ترند، 5× سوبر ترند، 10× فيرال", "location": "assets/app.js#Viral", "labels": ["trends"]},
+    {"id": "ADR-001-STATIC", "type": "adr", "name": "موقع ثابت على GitHub Pages", "summary": "مجاني بدون خادم", "location": "architecture/ARCHITECTURE.md", "labels": []}
+  ],
+  "edges": [
+    {"source": "UI-LOGIN", "target": "MOD-AUTH", "type": "USES", "fact": "شاشة الدخول تستخدم وحدة المصادقة", "valid_at": "2026-11-30", "invalid_at": null, "episode": "EP-001"},
+    {"source": "MOD-AUTH", "target": "EXT-GIS", "type": "CALLS", "fact": "المصادقة تستدعي خدمة جوجل للدخول", "valid_at": "2026-11-30", "invalid_at": null, "episode": "EP-001"},
+    {"source": "MOD-YT", "target": "EXT-YTAPI", "type": "CALLS", "fact": "مزامنة يوتيوب تستدعي YouTube Data API", "valid_at": "2026-11-30", "invalid_at": null, "episode": "EP-001"},
+    {"source": "MOD-YT", "target": "MOD-AUTH", "type": "DEPENDS_ON", "fact": "مزامنة يوتيوب تحتاج توكن الوصول", "valid_at": "2026-11-30", "invalid_at": null, "episode": "EP-001"},
+    {"source": "MOD-YT", "target": "DATA-POST", "type": "WRITES", "fact": "المزامنة تكتب فيديوهات القناة كمنشورات", "valid_at": "2026-11-30", "invalid_at": null, "episode": "EP-001"},
+    {"source": "UI-ACCOUNTS", "target": "MOD-YT", "type": "USES", "fact": "حساباتي تربط قناة يوتيوب", "valid_at": "2026-11-30", "invalid_at": null, "episode": "EP-001"},
+    {"source": "UI-ACCOUNTS", "target": "MOD-STORE", "type": "USES", "fact": "حساباتي تحفظ المنشورات اليدوية", "valid_at": "2026-11-30", "invalid_at": null, "episode": "EP-001"},
+    {"source": "UI-SUMMARY", "target": "MOD-VIRAL", "type": "USES", "fact": "الملخص يعرض أعلى المنشورات تصنيفًا", "valid_at": "2026-11-30", "invalid_at": null, "episode": "EP-001"},
+    {"source": "UI-TRENDS", "target": "MOD-VIRAL", "type": "USES", "fact": "الرادار يصنف المنشورات", "valid_at": "2026-11-30", "invalid_at": null, "episode": "EP-001"},
+    {"source": "UI-TRENDS", "target": "MOD-YT", "type": "USES", "fact": "الرادار يجلب الأكثر رواجًا في السعودية", "valid_at": "2026-11-30", "invalid_at": null, "episode": "EP-001"},
+    {"source": "MOD-VIRAL", "target": "RULE-VIRAL-THRESHOLDS", "type": "ENFORCES", "fact": "الكاشف يطبق عتبات الانتشار", "valid_at": "2026-11-30", "invalid_at": null, "episode": "EP-001"},
+    {"source": "MOD-VIRAL", "target": "DATA-POST", "type": "READS", "fact": "الكاشف يقرأ مشاهدات المنشورات", "valid_at": "2026-11-30", "invalid_at": null, "episode": "EP-001"},
+    {"source": "UI-CAMPAIGNS", "target": "DATA-CAMPAIGN", "type": "WRITES", "fact": "شاشة الحملات تحفظ الحملات", "valid_at": "2026-11-30", "invalid_at": null, "episode": "EP-001"},
+    {"source": "UI-COMPETITORS", "target": "MOD-YT", "type": "USES", "fact": "المنافسون يُجلبون من يوتيوب", "valid_at": "2026-11-30", "invalid_at": null, "episode": "EP-001"},
+    {"source": "UI-COMPETITORS", "target": "DATA-COMPETITOR", "type": "WRITES", "fact": "قائمة المنافسين محفوظة محليًا", "valid_at": "2026-11-30", "invalid_at": null, "episode": "EP-001"},
+    {"source": "UI-REPORTS", "target": "MOD-VIRAL", "type": "USES", "fact": "التقرير يلخص التصنيفات", "valid_at": "2026-11-30", "invalid_at": null, "episode": "EP-001"},
+    {"source": "MOD-STORE", "target": "DATA-ACCOUNT", "type": "OWNS", "fact": "التخزين يملك الحسابات", "valid_at": "2026-11-30", "invalid_at": null, "episode": "EP-001"},
+    {"source": "MOD-ROUTER", "target": "UI-SUMMARY", "type": "RENDERS", "fact": "الموجه يعرض الشاشات", "valid_at": "2026-11-30", "invalid_at": null, "episode": "EP-001"}
+  ],
+  "episodes": [
+    {"id": "EP-001", "date": "2026-11-30", "source": "طلب المستخدم", "summary": "بناء الإصدار الأول: دخول جوجل، يوتيوب حقيقي، لقطات تيك توك وفيسبوك، الرادار، الحملات، المنافسون، التقارير، النشر على GitHub Pages"}
+  ]
+}
